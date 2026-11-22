@@ -4,6 +4,42 @@ vim.api.nvim_create_user_command("ToggleWrap", function()
 	vim.notify("Line wrap: " .. new_state, vim.log.levels.INFO)
 end, {})
 
+-- `path:line` for handing a location to a tool that reads files by path; visual selections
+-- spanning lines give `path:start-end`.
+local function position_string(absolute)
+	local name = vim.api.nvim_buf_get_name(0)
+	if name == "" then return nil end
+
+	local path = name
+	if not absolute then
+		local rel = vim.fs.relpath(vim.fn.getcwd(), name)
+		if rel and not rel:match "^%.%." then path = rel end
+	end
+
+	local line = vim.fn.line "."
+	local mode = vim.fn.mode()
+	if mode == "v" or mode == "V" or mode == "\22" then
+		local first, last = math.min(vim.fn.line "v", line), math.max(vim.fn.line "v", line)
+		if first ~= last then return ("%s:%d-%d"):format(path, first, last) end
+	end
+	return ("%s:%d"):format(path, line)
+end
+
+local function yank_position(absolute)
+	return function()
+		local position = position_string(absolute)
+		if not position then
+			vim.notify("Buffer has no file name", vim.log.levels.WARN)
+			return
+		end
+		vim.fn.setreg("+", position)
+		vim.notify(position, vim.log.levels.INFO)
+	end
+end
+
+vim.keymap.set({ "n", "x" }, "<leader>y", yank_position(false), { desc = "Yank position, relative to cwd" })
+vim.keymap.set({ "n", "x" }, "<leader>Y", yank_position(true), { desc = "Yank position, absolute" })
+
 local qwerty_nmappings = {
 	-- Movements
 	{ "<C-k>", "5<C-y>", mode = { "n", "v" } },
