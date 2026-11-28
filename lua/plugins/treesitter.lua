@@ -25,6 +25,7 @@ local parsers = {
 	"python",
 	"markdown",
 	"markdown_inline",
+	"purescript",
 }
 
 return {

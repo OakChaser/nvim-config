@@ -26,6 +26,7 @@ return {
 			objcpp = { "clang_format" },
 			cuda = { "clang_format" },
 			python = { "ruff_format", "ruff_organize_imports" },
+			purescript = { "purs-tidy" },
 			-- Conform can also run multiple formatters sequentially
 			--
 			-- You can use 'stop_after_first' to run the first available formatter from the list

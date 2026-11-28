@@ -236,6 +236,7 @@ return {
 				"slint-lsp",
 				-- Haskell: HLS is managed by ghcup, not mason (`ghcup install hls`).
 				-- Its wrapper ships per-GHC bindists, so let ghcup own it.
+				"purescriptls",
 			}
 			local formatting_tools = {
 				"stylua",
@@ -243,6 +244,7 @@ return {
 				"prettierd",
 				"clang-format",
 				"gopls",
+				"purescript-tidy",
 			}
 			local dap = {
 				"codelldb",
@@ -284,6 +286,7 @@ return {
 				"slint_lsp",
 				"hls",
 				"gopls",
+				"purescriptls",
 			}
 		end,
 	},
