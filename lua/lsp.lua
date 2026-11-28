@@ -234,6 +234,7 @@ return {
 				"clangd",
 				"cmake-language-server",
 				"slint-lsp",
+				"jsonls",
 				-- Haskell: HLS is managed by ghcup, not mason (`ghcup install hls`).
 				-- Its wrapper ships per-GHC bindists, so let ghcup own it.
 				"purescriptls",
@@ -287,6 +288,7 @@ return {
 				"hls",
 				"gopls",
 				"purescriptls",
+				"jsonls",
 			}
 		end,
 	},
